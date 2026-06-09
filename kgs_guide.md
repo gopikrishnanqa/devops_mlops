@@ -163,6 +163,21 @@ spec:
 
 Service provides a stable endpoint to access Pods.
 
+| Field        | Description           |
+| ------------ | --------------------- |
+| `type`       | Service type          |
+| `selector`   | Selects matching Pods |
+| `port`       | Service port          |
+| `targetPort` | Container port        |
+
+
+| Type           | Description         |
+| -------------- | ------------------- |
+| `ClusterIP`    | Internal access     |
+| `NodePort`     | External via node   |
+| `LoadBalancer` | Cloud load balancer |
+
+
 ---
 
 # 4. ConfigMap YAML (`configmap.yaml`)
@@ -199,6 +214,14 @@ data:
 
 ConfigMap stores non-sensitive configuration data.
 
+| Field       | Description              |
+| ----------- | ------------------------ |
+| `data`      | Configuration key-values |
+| `APP_NAME`  | Application name         |
+| `APP_ENV`   | Environment              |
+| `LOG_LEVEL` | Logging level            |
+
+
 ---
 
 # 5. Secret YAML (`secret.yaml`)
@@ -232,6 +255,15 @@ data:
 | `7`  | Key-value data   |
 | `8`  | Encoded username |
 | `9`  | Encoded password |
+
+## Key Concepts
+
+| Field               | Description           |
+| ------------------- | --------------------- |
+| `type: Opaque`      | Generic secret type   |
+| `data`              | Base64 encoded values |
+| `username/password` | Sensitive credentials |
+
 
 ## Important Note
 
@@ -438,3 +470,20 @@ kubectl delete -f file.yaml
 | Kubernetes is the engine   | Executes configuration    |
 | YAML describes state       | Infrastructure definition |
 | Kubernetes makes it happen | Automates deployment      |
+
+| Line | Meaning                  |
+| ---- | ------------------------ |
+| `1`  | API version              |
+| `2`  | Deployment type          |
+| `3`  | Metadata                 |
+| `4`  | Deployment name          |
+| `5`  | Deployment specification |
+| `6`  | Replica count            |
+| `7`  | Selector                 |
+| `8`  | Match labels             |
+| `9`  | Pod template             |
+| `10` | Pod metadata             |
+| `11` | Labels                   |
+| `12` | Pod specification        |
+| `13` | Containers               |
+| `14` | Container image and port |
